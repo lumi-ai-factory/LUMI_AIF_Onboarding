@@ -41,8 +41,7 @@ Here is what a simple AI script may look like:
 
 # 1. Remove any previously loaded Modules and load the necessary ones
 module purge
-module use /appl/local/laifs/modules
-module load lumi-aif-singularity-bindings
+module load Local-LAIF lumi-aif-singularity-bindings
 
 
 # 2. Set necessary Environment Variables
@@ -86,8 +85,7 @@ First, let's create the Batch Script%. Navigate to your project's `/scratch`% di
 
 # 1. Remove any previously loaded Modules and load the necessary ones
 module purge
-module use /appl/local/laifs/modules
-module load lumi-aif-singularity-bindings # Bindings give LUMI Containers access to the file system of the Working Directory
+module load Local-LAIF lumi-aif-singularity-bindings # Bindings give LUMI Containers access to the file system of the Working Directory
 
 
 # 2. Set necessary Environment Variables
@@ -97,7 +95,7 @@ export MIOPEN_USER_DB=$MIOPEN_DIR/config
 
 # We use the PyTorch Container provided by the LUMI AI Factory Services, which contains vLLM - an engine library for running LLMs.
 # For this exercise we point to one exact dated Container, so the exercise works the same for every reader. For your own projects, using `lumi-multitorch-latest.sif` is a good default.
-export SIF=/appl/local/laifs/containers/lumi-multitorch-u24r70f21m50t210-20260415_130625/lumi-multitorch-full-u24r70f21m50t210-20260415_130625.sif
+export SIF=/appl/local/laifs/containers/lumi-multitorch-u24r72f21m50t211-20261028_090706/lumi-multitorch-full-u24r72f21m50t211-20261028_090706.sif
 
 # Redirect all vLLM cache files from $HOME to scratch.
 export VLLM_CACHE_ROOT=/scratch/$SLURM_JOB_ACCOUNT/vllm-cache
@@ -205,6 +203,10 @@ To spin up a quick, 30-minute test environment on a GPU node, you use `srun`:
 ```bash
 srun --partition=dev-g --nodes=1 --ntasks-per-node=1 --cpus-per-task=14 --gpus-per-node=2 --mem-per-gpu=60G --time=00:30:00 --account=project_462xxxxxx --pty bash
 ```
+
+> [!warning] One `dev-g` Job at a time
+> You can only have one Job on `dev-g` at once. If your Job from the exercise above is still running or waiting in the queue, this command will be rejected. Check with `squeue --me` and wait for it to finish (or cancel it with `scancel` followed by the Job ID).
+
 Once Slurm grants you the requested resources, your Command Line prompt will change from the Login Node (such as `uan01`) to the Compute Node `nid002134` where all the code you run will use the GPUs and the rest of the hardware% you requested. You can now run commands interactively.
 
 Let's test it by checking our allocated GPUs. Run this command:

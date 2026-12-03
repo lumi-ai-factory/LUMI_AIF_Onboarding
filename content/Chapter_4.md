@@ -67,7 +67,7 @@ Within each of those hardware Partitions%, the Slurm scheduler further divides r
 | :--- | :--- | :--- | :--- | :--- |
 | standard-g | 2 days | 210 | 1024 nodes | Larger Jobs |
 | small-g | 3 days | 210 | 4 nodes | Small GPU Jobs |
-| dev-g | 2 hours | 2 | 8 nodes | Debugging |
+| dev-g | 30 minutes - 3 hours* | 1 per user | 32 nodes | Debugging and quick tests |
 
 [Full list of Slurm Partitions](https://docs.lumi-supercomputer.eu/runjobs/scheduled-jobs/partitions/) **(Optional)**
 
@@ -76,7 +76,7 @@ When you book resources from the `standard-g` Partition, this is **allocatable b
 
 Therefore, if you only need 1 or 2 GPUs for a smaller task, booking a whole node would be a massive waste of resources and credits. This is where `small-g` and `dev-g` come in. These are **allocatable by resources** (shared Partitions). When you request just 1 GPU on `small-g`, Slurm might place your Job on the exact same physical server as another user who requested 2 GPUs. You are "sharing" the node, meaning you are both running programs on the exact same node simultaneously.
 
-The `dev-g` partition has shorter maximum job times (2 hours) but allows you to get resources faster for debugging or testing. Meanwhile, `small-g` is intended for longer jobs that do not need a full node.
+The `dev-g` partition has short maximum job times and allows only one Job per user, but it gets you resources faster for debugging, quick tests and interactive work. It is **not meant for real training runs**. Meanwhile, `small-g` is intended for longer jobs that do not need a full node.
 
 ### Inside a LUMI-G Compute Node (the hardware%)
 

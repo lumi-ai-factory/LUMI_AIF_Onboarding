@@ -74,13 +74,11 @@ Besides Containers, we use something called "Modules". These are software packag
 
 ```bash
 module purge
-module use /appl/local/laifs/modules
-module load lumi-aif-singularity-bindings
+module load Local-LAIF lumi-aif-singularity-bindings
 ```
 
 - `module purge` - Clears any previously loaded Modules, giving you a clean slate. This prevents conflicts between incompatible software.
-- `module use /appl/local/laifs/modules` - Tells LUMI where to look for the AI Factory's Modules. By default, LUMI only knows about its own system Modules; this line adds our collection to the list.
-- `module load lumi-aif-singularity-bindings` - Activates a specific Module. In this case, it sets up the necessary "Bindings" that allow your Container to communicate with LUMI's hardware% (GPUs, high-speed network, etc.).
+- `module load Local-LAIF lumi-aif-singularity-bindings` - Loads two Modules. `Local-LAIF` makes the LUMI AI Factory's collection of Modules available, and `lumi-aif-singularity-bindings` sets up the necessary "Bindings" that allow your Container to communicate with LUMI's hardware% (GPUs, high-speed network, etc.).
 
 > [!note] Do not fret
 > Guides and example scripts will instruct you what Modules to use. 
