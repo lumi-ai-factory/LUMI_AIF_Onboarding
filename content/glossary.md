@@ -99,7 +99,7 @@ A quick reference for all technical terms used in this guide, listed by chapter.
 | **Container** | A single `.sif` file that packages all your software, libraries, and dependencies into one "box." |
 | **Apptainer** | The Container tool used on LUMI. A secure, supercomputer-friendly alternative to Docker. |
 | **Singularity** | The Container tool used on LUMI. A secure, supercomputer-friendly alternative to Docker. |
-| **Bindings** | Configuration that allows a Container to communicate with LUMI's hardware (GPUs, high-speed network). Set up by loading the `lumi-aif-singularity-bindings` Module. |
+| **Bindings** | Configuration that gives a Container access to LUMI's file system and high-speed network. Set up by loading the `lumi-aif-singularity-bindings` Module. |
 | **Runscript** | A set of default instructions baked into a Container that define what happens when you `singularity run` it. |
 | **`venv`** | Virtual Environment. A private, self-contained folder where you install Python libraries for a specific project so they do not interfere with other projects on the system. |
 | **Virtual Environment** | A private, self-contained folder where you install Python libraries for a specific project so they do not interfere with other projects on the system. |
@@ -133,8 +133,9 @@ A quick reference for all technical terms used in this guide, listed by chapter.
 | **Interactive Job** | A Job where you get a live Terminal session on a Compute Node for real-time work (debugging, testing). |
 | **Billing Unit (BU)** | The unit of currency for LUMI compute time. Different resources (CPU, GPU, storage) cost different amounts of BUs. |
 | **`srun`** | The command to start an Interactive Job or to launch a task within an allocated Job. |
-| **GPU-hours** | One of the two currencies of Billing Units on LUMI. Used for compute time on the LUMI-G GPU Partition. |
-| **CPU-hours** | One of the two currencies of Billing Units on LUMI. Used for compute time on the LUMI-C CPU Partition. |
+| **GPU-hours** | One of the three currencies of Billing Units on LUMI. Used for compute time on the LUMI-G GPU Partition. |
+| **CPU-hours** | One of the three currencies of Billing Units on LUMI. Used for compute time on the LUMI-C CPU Partition. |
+| **TB-hours** | One of the three currencies of Billing Units on LUMI. Used for storing data. |
 | **Environment Variable** | A background setting you define before running a program, which tells the program how it should behave (such as telling it which AI model to load or where to save files). |
 | **vLLM** | A fast software engine used to run LLMs efficiently. It is the recommended way to use large language models on LUMI. |
 | **log** | A text file that automatically records the output, progress, and errors of your programs as they run. Slurm saves these as `.out` files. |

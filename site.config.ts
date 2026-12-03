@@ -11,7 +11,7 @@ export const siteConfig = {
   title: "LUMI AIF Learning Materials",
   /** Default meta description and og:description. */
   description:
-    "The official onboarding guide and learning materials for the LUMI AI Factory. Learn how to log in, run AI jobs, and harness Europe's most powerful supercomputer.",
+    "The official onboarding guide and learning materials for the LUMI AI Factory. Learn how to log in, run AI jobs, and harness one of the world's most powerful supercomputers.",
   /**
    * Canonical site URL (no trailing slash). Auto-detected at build time from
    * GITHUB_REPOSITORY in the deploy workflow. Only set this manually when

@@ -24,7 +24,7 @@ Think of an SSH Key Pair% like a physical lock and its matching key, but digital
 Before you can log in, you need to create this "Key and Lock" pair on your own computer. This process is quick and usually involves typing one command into your computer's Terminal% (Windows users need to open "Windows PowerShell").
 
 Before you generate your keys and follow the official guide, please read these important rules and details:
-- **Unique keys:** You will be using the `ed25519` encryption algorithm. Both your Public and Private keys are completely unique to you. The file name is usually just `ed25519`, but the actual content of the files is unique to you.
+- **Unique keys:** You will be using the `ed25519` encryption algorithm. Both your Public and Private keys are completely unique to you. The default file name is `id_ed25519`, but the actual content of the files is unique to you.
 - **File extensions:** The Public Key file name always ends in `.pub`, but the Private Key file name has no extension at all. You will need to know this when providing paths later.
 - **Finding the paths:** The exact path where your keys are saved will be written on the screen during generation. There is no need to actually open and look inside either of these files.
 - **Strong passphrase:** When the guide asks you for a "passphrase%," choose something you can remember. This adds a second layer of security: even if someone stole your laptop, they couldn't use your Key without that phrase.
@@ -50,6 +50,9 @@ This is how AI developers typically work. You open your Terminal and type a comm
 
 [How to Log In via Terminal for the first time (SSH Client)](https://docs.lumi-supercomputer.eu/firststeps/loggingin/)
 
+> [!note] EuroHPC projects from after 15 April 2026
+> If your project was granted via the EuroHPC Federation Platform (EFP), you log in with an SSH certificate instead. Follow the [EFP Direct SSH guide](https://docs.my-eurohpc.eu/direct-ssh/) for the exact commands.
+
 To connect to LUMI, type the following command into your Terminal and hit enter:
 > [!command]
 > ssh -i <path_to_your_private_key> <your_lumi_username>@lumi.csc.fi
@@ -66,8 +69,8 @@ When you connect for the first time, you will be asked to check the host Key fin
 
 Because LUMI is a pan-European consortium, your account and Public Key are managed by the specific portal you used to gain access. This depends on where your project resources were granted from, rather than your nationality:
 - **Projects granted via CSC (Finland):** You upload your SSH Key and manage your account in your [MyCSC user profile](https://my.csc.fi/). You can also find your 8-character username (e.g., `smithmar`) by logging into [MyLUMI](https://www.lumi.csc.fi).
-- **Projects granted via EuroHPC:** You manage your access through the EuroHPC Federation Platform (EFP). You can find detailed instructions for uploading your SSH Key in the [EuroHPC AAI documentation](https://docs.my-eurohpc.eu/aai/aai/).
-- **Projects granted via other Consortium countries:** Most other consortium countries manage their access and SSH Keys through the Puhuri portal.
+- **Projects granted via EuroHPC after 15 April 2026:** You manage your access through the EuroHPC Federation Platform (EFP) and log in with an SSH certificate instead of an SSH Key. Follow the [EFP Direct SSH guide](https://docs.my-eurohpc.eu/direct-ssh/) to set it up and log in.
+- **Projects granted via other consortium countries (and EuroHPC projects from before 15 April 2026):** Your project is managed in your country's portal (many use Puhuri), but you upload your SSH Key to your [MyAccessID user profile](https://mms.myaccessid.org/profile/).
 - **Unsure where to go?** Please refer to the official [Access to LUMI guide](https://docs.lumi-supercomputer.eu/firststeps/accessLUMI/) to find the correct portal for your specific country or organisation.
 
 This illustrates what happens if you've successfully logged into LUMI:

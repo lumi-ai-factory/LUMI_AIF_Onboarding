@@ -43,7 +43,7 @@ This is where the magic happens. These are thousands of individual computers equ
 LUMI is divided into several "Partitions%" (sections) depending on what kind of hardware% or service you need. The two main Partitions are:
 
 *   **LUMI-C (The CPU% Workhorse):** These nodes% have powerful processors but no GPUs%. They are great for data preprocessing, traditional statistics, or "cleaning" your data before the AI training begins.
-*   **LUMI-G (The GPU% Powerhouse):** This is where the AI happens. It contains 11,000 **AMD MI250X GPUs%**. If you are training or using Large Language Models (LLMs) or computer vision models, this is where you want to be.
+*   **LUMI-G (The GPU% Powerhouse):** This is where the AI happens. It contains almost 12,000 **AMD MI250X GPUs%**. If you are training or using Large Language Models (LLMs) or computer vision models, this is where you want to be.
 
 > [!info] Other specialised Partitions
 > While this guide focuses on LUMI-C and LUMI-G, the supercomputer also has:

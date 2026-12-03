@@ -29,7 +29,7 @@ Take your time with it, and remember to use the foundational "survival skills" y
 Now that you've mastered the basics, here are some excellent resources to continue your journey - pick whichever match your goals:
 
 - [Working with LLMs](https://docs.csc.fi/support/tutorials/ml-llm/): Tutorials and examples on LLM fine-tuning, quantisation and Retrieval-Augmented Generation (RAG).
-- [Technical Primer on Large Language Models](https://arbruiser.github.io/Technical-primer-on-LLMs/): A deep dive into the theory of LLMs: model architectures (MoE vs. Dense), attention mechanisms (GQA), memory bottlenecks, and scaling strategies like Tensor Parallelism.
+- [The Pragmatic Guide to LLMs](https://lumi-ai-factory.github.io/The-Pragmatic-Guide-to-LLMs/): A deep dive into the theory of LLMs: model architectures (MoE vs. Dense), attention mechanisms (GQA), memory bottlenecks, and scaling strategies like Tensor Parallelism.
 - [HPC Guides Collection](https://github.com/lumi-ai-factory/ai-hpc-guide-collection): A curated Repository of various High-Performance Computing and AI guides.
 
 

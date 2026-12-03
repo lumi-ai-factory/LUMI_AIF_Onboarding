@@ -45,9 +45,9 @@ module load Local-LAIF lumi-aif-singularity-bindings
 
 
 # 2. Set necessary Environment Variables
-MIOPEN_DIR=$(mktemp -d)
-export MIOPEN_CUSTOM_CACHE_DIR=$MIOPEN_DIR/cache
-export MIOPEN_USER_DB=$MIOPEN_DIR/config
+export MIOPEN_CUSTOM_CACHE_DIR="/tmp/miopen-cache-${USER}"
+export MIOPEN_USER_DB_PATH="/tmp/miopen-config-${USER}"
+srun mkdir -p "$MIOPEN_CUSTOM_CACHE_DIR" "$MIOPEN_USER_DB_PATH"
 
 
 # 3. Run your Python AI script from inside the Container
@@ -89,9 +89,9 @@ module load Local-LAIF lumi-aif-singularity-bindings # Bindings give LUMI Contai
 
 
 # 2. Set necessary Environment Variables
-MIOPEN_DIR=$(mktemp -d)
-export MIOPEN_CUSTOM_CACHE_DIR=$MIOPEN_DIR/cache
-export MIOPEN_USER_DB=$MIOPEN_DIR/config
+export MIOPEN_CUSTOM_CACHE_DIR="/tmp/miopen-cache-${USER}"
+export MIOPEN_USER_DB_PATH="/tmp/miopen-config-${USER}"
+srun mkdir -p "$MIOPEN_CUSTOM_CACHE_DIR" "$MIOPEN_USER_DB_PATH"
 
 # We use the PyTorch Container provided by the LUMI AI Factory Services, which contains vLLM - an engine library for running LLMs.
 # For this exercise we point to one exact dated Container, so the exercise works the same for every reader. For your own projects, using `lumi-multitorch-latest.sif` is a good default.
@@ -223,7 +223,7 @@ When you are finished testing, always type `exit` or press `Ctrl+D` to close you
 ## How billing works on LUMI
 Compute power on LUMI isn't billed in euros - it's billed in **Billing Units (BUs)**. When your project was granted access to LUMI, it received a specific allocation of BUs. Every Job you run spends from that allocation.
 
-BUs come in two currencies: **GPU-hours** (for LUMI-G) and **CPU-hours** (for LUMI-C). Since GPUs are the most valuable resource on LUMI, GPU-hours are significantly more expensive.
+BUs come in three currencies: **GPU-hours** (for LUMI-G), **CPU-hours** (for LUMI-C) and **TB-hours** (for storage). Since GPUs are the most valuable resource on LUMI, GPU-hours are significantly more expensive.
 
 [How to check your remaining Billing Units and storage quotas](https://docs.lumi-supercomputer.eu/runjobs/lumi_env/dailymanagement/)
 
@@ -231,8 +231,6 @@ BUs come in two currencies: **GPU-hours** (for LUMI-G) and **CPU-hours** (for LU
 
 > [!warning] Efficient resource usage is your responsibility
 > Always match your resource requests to what your workload actually needs. Running a tiny model on many GPUs wastes your project's billing allocation. You're billed for allocated resources regardless of how efficiently you have been utilising them.
-
-- **Negative Billing Units.** If your project runs out of Billing Units while a Job is running, the Job will be allowed to finish and your project may go into negative billing units. You will not be charged for this negative balance.
 
 - **GPU Billing Rates.**
 In standard-g (full-node allocation): each LUMI-G node contains 4 MI250X GPUs (8 GCDs), so 1 node-hour equals 4 GPU-hours. GPU-hours are counted based on physical GPUs, 1 GCD = 0.5 GPU. For example, if you allocate 4 nodes and your Job runs for 24 hours:
