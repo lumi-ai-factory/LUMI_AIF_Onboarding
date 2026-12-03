@@ -138,7 +138,7 @@ The best way to learn after having studied some theory is to **practise**. Log i
     Make sure that the original image has been removed by navigating to the Parent Directory and listing the files there.
 
     > [!warning] Gone for good!
-    > After this command, there is no way to recover the removed image as there are no backups on LUMI. Make sure to make a backup of your data to avoid accidents with `rm`. 
+    > After this command, there is no way to recover the removed image as there are no backups on LUMI. Keep a copy of important data elsewhere, for example on your own computer or in [LUMI-O](https://docs.lumi-supercomputer.eu/storage/lumio/), LUMI's separate object storage.
 
 11. **Clear the screen**. If your Terminal is getting cluttered, you can clear all previous output to get a fresh screen. This just moves previous commands and outputs out of view (but doesn't remove or reverse anything):
 

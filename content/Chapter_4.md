@@ -50,7 +50,7 @@ LUMI is divided into several "Partitions%" (sections) depending on what kind of 
 > - **[LUMI-D (Data Analytics)](https://docs.lumi-supercomputer.eu/hardware/lumid/):** Specialised nodes with massive amounts of memory (up to 4 TB% per node).
 > - **[LUMI-K (Container Cloud)](https://docs.lumi-supercomputer.eu/runjobs/lumi-k/getting-started/lumi_k_what_is/):** A Kubernetes environment for running persistent web services, databases, or APIs instead of standard compute Jobs.
 
-Within each of those hardware Partitions%, the Slurm scheduler further divides resources into smaller **Slurm Partitions** based on Job size and duration.
+Within each of those hardware Partitions%, the Slurm scheduler further divides resources into smaller **Slurm Partitions** based on Job size and duration. Below are the Slurm Partitions of LUMI-C and LUMI-G, the ones you will use most.
 
 **LUMI-C (CPU% Partitions)**
 | Name | Max walltime% (duration) | Max Jobs% | Max resources/job | Purpose |
@@ -67,7 +67,7 @@ Within each of those hardware Partitions%, the Slurm scheduler further divides r
 | :--- | :--- | :--- | :--- | :--- |
 | standard-g | 2 days | 210 | 1024 nodes | Larger Jobs |
 | small-g | 3 days | 210 | 4 nodes | Small GPU Jobs |
-| dev-g | 30 minutes - 3 hours* | 1 per user | 32 nodes | Debugging and quick tests |
+| dev-g | 30 minutes - 3 hours | 1 per user | 32 nodes | Debugging and quick tests |
 
 [Full list of Slurm Partitions](https://docs.lumi-supercomputer.eu/runjobs/scheduled-jobs/partitions/) **(Optional)**
 
@@ -128,7 +128,8 @@ On your laptop, everything is usually on one "C: Drive." On LUMI, storage is spl
 ### Jobs and data privacy
 On a shared supercomputer, privacy behaves differently than on a personal computer:
 *   **Storage Access:** Your home directory (`/users`) is private to you. However, project directories (`/project`, `/scratch`, `/flash`) are by default **fully visible and accessible** to all members of your project.
-*   **Shared Compute Nodes:** When using shared Partitions (such as `small-g` or `dev-g`), other users running on the same node can see the *names* of the commands and programs you are running (like seeing `python my_script.py` in a task manager). They cannot see the actual contents of your files or the output of your programs.
+*   **Shared Nodes:** Login Nodes and shared Partitions (such as `small-g` or `dev-g`) are shared with other users. They can see your username and the full commands you are running, including any command-line arguments (like seeing `python my_script.py --data my_dataset` in a task manager), so never put passwords or other sensitive information in your commands. They cannot see the actual contents of your files or the output of your programs.
+*   **Shared `/tmp`:** On shared Compute Nodes, everyone on the node uses the same `/tmp` directory and can see the names of the files in it. Whether they can open your files depends on the file permissions.
 *   **Job Details:** Information about your submitted Slurm Jobs (including Job names and submission paths) is visible to all users on the system via monitoring commands.
 
 [Read the official LUMI Jobs and Data Privacy Guide](https://docs.lumi-supercomputer.eu/runjobs/lumi_env/privacy-on-system/) to understand visibility rules and best practices for securing sensitive information. **(Optional - recommended if you work with confidential code or data)**
@@ -139,7 +140,7 @@ Beyond internal system visibility, you must also consider legal compliance befor
 1. **LUMI User Data:** LUMI processes personal data related to its users (such as names, organisational affiliations, and contact information) for account management and service operation. For this, LUMI acts as the Data Controller%. You can read more in the [Privacy Notice for processing of user data on the LUMI Service](https://lumi-supercomputer.eu/privacy-notice-for-processing-of-user-data-on-the-lumi-service/).
 2. **Personal Data in User Datasets:** You might use LUMI to process datasets that contain personal data. In this context, your organisation acts as the GDPR% Data Controller%, and LUMI acts as the Data Processor%. As the Data Controller, your organisation is responsible for assessing whether the selected LUMI service provides an adequate level of security and compliance for your specific dataset. Depending on your dataset, the requirements differ:
    - **Anonymised Data:** Fully anonymised datasets are generally well suited for processing in LUMI as they fall outside the scope of GDPR%.
-   - **Identifiable Data:** Identifiable personal data may be processed provided that appropriate security controls and contractual arrangements, including a Data Processing Agreement (DPA)% where applicable, are in place.
+   - **Identifiable Data:** Identifiable personal data may be processed provided that appropriate security controls and contractual arrangements, including a Data Processing Agreement (DPA)% where applicable, are in place. [Read the LUMI Data Processing Agreement](https://lumi-supercomputer.eu/wp-content/uploads/2026/07/LUMI-Personal-Data-Processing-Agreement-2026.pdf).
    - **Highly Sensitive Data (Special Categories):** You must exercise extreme caution before processing special categories of personal data, such as health or biometric records. While the Terms of Use may allow this under specific conditions, LUMI's shared architecture means that guaranteeing the secure deletion of data after processing is not straightforward. Therefore, if your project requires handling such sensitive information, you are strongly encouraged to contact the LUMI team in advance to assess your use case and establish the necessary safeguards before uploading any data.
 
 [Read the LUMI General Terms of Use](https://lumi-supercomputer.eu/wp-content/uploads/2026/03/LUMI-General-Terms-of-Use_2026.pdf) **(Optional - read it before processing personal data)**
@@ -210,7 +211,7 @@ Q: When you run a program on a shared Compute Node (like `small-g`), what can ot
 - [ ] They can see the output of your programs and the contents of your files.
 - [x] They can see the names of the commands you are running (e.g., `python train.py`), but not the file contents or the program's output.
 - [ ] They can view your screen directly.
-> Just like a task manager on your personal computer, shared nodes allow users to see the names of running processes, but your actual code and data contents remain secure from other users on the node.
+> Just like a task manager on your personal computer, shared nodes allow users to see the commands you are running, but your actual code and data contents remain secure from other users on the node.
 
 ---
 

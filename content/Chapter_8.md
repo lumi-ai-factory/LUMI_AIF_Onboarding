@@ -7,9 +7,6 @@ nav_order: 8
 
 Congratulations! You have successfully completed the LUMI AI Factory onboarding. You've progressed from learning how to securely log in with SSH Keys (Chapter 2) and navigating the Command Line% (Chapter 3), to understanding LUMI's powerful hardware% and storage architecture (Chapter 4). You also learned how to use Singularity% Containers% for reproducible AI environments (Chapter 5), how to retrieve code from GitHub% (Chapter 6), and finally, how to request compute resources from Slurm% to run your first AI Job (Chapter 7). You now possess the foundational "survival skills" needed to harness one of the world's most powerful supercomputers.
 
-> [!warning] We would love to hear your feedback!
-> These materials are in active development. If you have suggestions, encounter difficulties, or want to share your experience, please fill out our [short feedback form](https://link.webropolsurveys.com/S/574AE9D8B276E808). It only takes a few minutes and helps us improve the guide for everyone.
-
 ## Graduation exercise
 
 To truly graduate, let's put everything you've learned into practice with one final, comprehensive exercise. Your task is to complete the [LUMI AI Guide](https://github.com/Lumi-supercomputer/LUMI-AI-Guide). 
@@ -28,7 +25,7 @@ Take your time with it, and remember to use the foundational "survival skills" y
 
 Now that you've mastered the basics, here are some excellent resources to continue your journey - pick whichever match your goals:
 
-- [Working with LLMs](https://docs.csc.fi/support/tutorials/ml-llm/): Tutorials and examples on LLM fine-tuning, quantisation and Retrieval-Augmented Generation (RAG).
+- [Working with LLMs](https://docs.csc.fi/support/tutorials/ml-guide/llm/): Tutorials and examples on LLM fine-tuning, quantisation and Retrieval-Augmented Generation (RAG).
 - [The Pragmatic Guide to LLMs](https://lumi-ai-factory.github.io/The-Pragmatic-Guide-to-LLMs/): A deep dive into the theory of LLMs: model architectures (MoE vs. Dense), attention mechanisms (GQA), memory bottlenecks, and scaling strategies like Tensor Parallelism.
 - [HPC Guides Collection](https://github.com/lumi-ai-factory/ai-hpc-guide-collection): A curated Repository of various High-Performance Computing and AI guides.
 
@@ -135,7 +132,7 @@ Q: LUMI is a shared environment. Which of the following statements about what ot
 - [x] If you run a script on a shared Compute Node, other users on that node can see the name of the command you ran.
 - [x] Details about your submitted Slurm Jobs (like the Job name) are visible to anyone monitoring the system queue.
 - [ ] Other users can read the output and contents of the scripts you are running on shared nodes.
-> Project spaces and Job queues are collaborative and visible. Shared nodes expose process names (but not file contents!).
+> Project spaces and Job queues are collaborative and visible. Shared nodes expose your running commands (but not file contents!).
 
 ---
 

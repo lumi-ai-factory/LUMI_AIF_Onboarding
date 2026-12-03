@@ -8,9 +8,6 @@ Welcome! You are here because you are ready to take a massive leap in AI develop
 
 The LUMI AI Factory is designed to bridge the gap between supercomputers and their usage by the industry. Whether you are part of a startup scaling your first Large Language Model (LLM%) or an established company optimising complex simulations, this guide is your first step toward mastering the machine. 
 
-> [!warning] We would love to hear your feedback!
-> These materials are in active development. If you have suggestions, encounter difficulties, or want to share your experience, please fill out our [short feedback form](https://link.webropolsurveys.com/S/574AE9D8B276E808). It only takes a few minutes and helps us improve the guide for everyone.
-
 ## The LUMI workflow
 
 A typical end-to-end journey for developing AI on LUMI follows a straightforward path. Here is a high-level overview of the steps you will take:

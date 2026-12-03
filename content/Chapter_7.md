@@ -94,7 +94,7 @@ export MIOPEN_USER_DB_PATH="/tmp/miopen-config-${USER}"
 srun mkdir -p "$MIOPEN_CUSTOM_CACHE_DIR" "$MIOPEN_USER_DB_PATH"
 
 # We use the PyTorch Container provided by the LUMI AI Factory Services, which contains vLLM - an engine library for running LLMs.
-# For this exercise we point to one exact dated Container, so the exercise works the same for every reader. For your own projects, using `lumi-multitorch-latest.sif` is a good default.
+# For this exercise we point to one exact dated Container, so the exercise works the same for every reader. For your own projects, `lumi-multitorch-latest.sif` is a good starting point, but use a dated Container for actual workloads, as `latest` can change at any time.
 export SIF=/appl/local/laifs/containers/lumi-multitorch-u24r72f21m50t211-20261028_090706/lumi-multitorch-full-u24r72f21m50t211-20261028_090706.sif
 
 # Redirect all vLLM cache files from $HOME to scratch.

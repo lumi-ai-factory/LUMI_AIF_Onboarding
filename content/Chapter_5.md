@@ -93,6 +93,8 @@ However, if a guide or script recommends an outdated Container, or if a Containe
 
 Besides `lumi-multitorch-latest.sif` you can see directories. The name of the directory% contains the date when it was created. `20260415` stands for 2026/04/15. Within each directory you have a number of Containers with different contents. `lumi-multitorch-full-...` contains the highest number of libraries and likely includes everything you might want to use. 
 
+`lumi-multitorch-latest.sif` is a good starting point, but for your actual workloads, use one of these dated Containers instead. `latest` always points to the newest Container, so it can change at any time and break your workloads.
+
 [Read about the other types of Containers that contain fewer libraries here](https://docs.lumi-supercomputer.eu/laif/software/ai-environment/). **(Optional)**
 
 </details>
